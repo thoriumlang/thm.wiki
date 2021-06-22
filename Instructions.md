@@ -28,8 +28,8 @@
 | MOV      | MOV    |          | r1    | r2    |       | 3   | nz    |  r1 = r2 | |
 |          | MOI    |          | r1    | imm4  |       | 6   | nz    |  r1 = imm | |
 |          | MOI    |          | r1    | addr  |       | 6   | nz    |  r1 = addr | |
-| CMP      | CMP    |          | r1    | r2    |       | 3   |       |  z = r1 == r2; n = r1 < r2 | |
-|          | CMI    |          | r1    | imm1  |       | 2   |       |  z = r1 == imm; n = r1 < imm | |
+| CMP      | CMP    |          | r1    | r2    |       | 3   | nz    |  z = r1 == r2; n = r1 < r2 | |
+|          | CMI    |          | r1    | imm1  |       | 2   | nz    |  z = r1 == imm; n = r1 < imm | |
 | INC      | INC    |          | r1    |       |       | 1   | nz    |  r1 = r1 + 1 | |
 | DEC      | DEC    |          | r1    |       |       | 1   | nz    |  r1 = r1 - 1 | |
 | CALL     |        |          |       |       |       |     |       |  | |
