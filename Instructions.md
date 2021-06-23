@@ -26,6 +26,7 @@
 | JGE      | JGER   |          | off   |       |       | 2   |       |  pc = pc + off | !n \| z |
 |          | JGEA   |          | addr  |       |       | 5   |       |  pc = cs + addr | !n \| z |
 | JA       | JA     |          | addr  |       |       | 5   |       |  pc = addr | |
+|          | JA     |          | imm   |       |       | 5   |       |  pc = imm | |
 | MOV      | MOV    |          | r1    | r2    |       | 3   | nz    |  r1 = r2 | |
 |          | MOI    |          | r1    | imm4  |       | 6   | nz    |  r1 = imm4 | |
 |          | MOI    |          | r1    | addr  |       | 6   | nz    |  r1 = *addr | |
