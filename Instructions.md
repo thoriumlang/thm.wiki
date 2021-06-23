@@ -8,8 +8,8 @@
 |          | ADI    |          | r1    | imm4  |       | 6   | nz    |  r1 = r1 + imm4 | |
 | LOAD     | LDI    |          | r1    | imm4  |       | 6   | nz    |  r1 = imm4 | |
 |          | LDA    |          | r1    | addr  |       | 6   | nz    |  r1 = *addr | |
-|          | LDO    |          | r1    | r2    | addr  | 7   | nz    |  r1 = *addr + r2 | |
-|          | LDR    |          | r1    | r2    | imm1  | 4   | nz    |  r1 = *r2 + imm1 | |
+|          | LDO    |          | r1    | r2    | addr  | 7   | nz    |  r1 = *(addr + r2) | |
+|          | LDR    |          | r1    | r2    | imm1  | 4   | nz    |  r1 = *(r2 + imm1) | |
 | STR      |        |          |       |       |       |     |       |  | |
 | JMP      | JR     |          | off   |       |       | 2   |       |  pc = pc + off | |
 |          | JA     |          | addr  |       |       | 5   |       |  pc = cs + addr | |
