@@ -14,7 +14,7 @@
 | DIV      |        |          | r1    | r2    | r3    | 3   | nz    | r1 = r1 / r3; r2 = r1 % r3 | |
 |          |        |          | r1    | r2    | imm4  | 8   | nz    | r1 = r1 / imm4; r2 = r1 % imm4 | |
 | LOAD     | LDI    | 0x03     | r1    | imm4  |       | 6   | nz    | r1 = imm4 | |
-|          | LDA    | 0x03     | r1    | addr  |       | 6   | nz    | r1 = *addr | |
+|          | LDA    |          | r1    | addr  |       | 6   | nz    | r1 = *addr | |
 |          | LDAO   |          | r1    | r2    | addr  | 7   | nz    | r1 = *(r2 + addr) | |
 |          | LDAO   |          | r1    | r2    | imm4  | 7   | nz    | r1 = *(r2 + imm4) | |
 |          | LDRO   |          | r1    | r2    | r3    | 4   | nz    | r1 = *(r2 + r3) | |
@@ -50,7 +50,7 @@
 | JAGE     | JAGE   |          | r1    | r2    |       | 3   |       | pc = r1 + r2   | z \| !n |
 | MOV      | MOV    | 0x04     | r1    | r2    |       | 3   | nz    | r1 = r2 | |
 |          | MOI    |          | r1    | imm4  |       | 6   | nz    | r1 = imm4 | |
-|          | MOI    |          | r1    | addr  |       | 6   | nz    | r1 = *addr | |
+|          | MOI    |          | r1    | addr  |       | 6   | nz    | r1 = addr | |
 | CMP      | CMP    | 0x06     | r1    | r2    |       | 3   | nz    | z = r1 == r2; n = r1 < r2 | |
 |          | CMI    |          | r1    | imm1  |       | 2   | nz    | z = r1 == imm1; n = r1 < imm1 | |
 | INC      | INC    | 0x0A     | r1    |       |       | 1   | nz    | r1 = r1 + 1 | |
