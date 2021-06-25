@@ -27,9 +27,9 @@
 | JLGT     | JLGT   |          | imm1  |       |       | 2   |       | pc = pc + imm1 | !z & !n |
 | JLLE     | JLLE   |          | imm1  |       |       | 2   |       | pc = pc + imm1 | z \| n |
 | JLGE     | JLGE   |          | imm1  |       |       | 2   |       | pc = pc + imm1 | z \| !n |
-| J        | J      |          | addr  |       |       | 5   |       | pc = cs + addr | |
-| JEQ      | JREQ   |          | addr  |       |       | 5   |       | pc = cs + addr | z |
-| JNE      | JRNE   |          | addr  |       |       | 5   |       | pc = cs + addr | !z |
+| J        | J      | 0x0e     | addr  |       |       | 5   |       | pc = cs + addr | |
+| JEQ      | JREQ   | 0x0c     | addr  |       |       | 5   |       | pc = cs + addr | z |
+| JNE      | JRNE   | 0x0d     | addr  |       |       | 5   |       | pc = cs + addr | !z |
 | JLT      | JRLT   |          | addr  |       |       | 5   |       | pc = cs + addr | !z & n |
 | JGT      | JRGT   |          | addr  |       |       | 5   |       | pc = cs + addr | !z & !n |
 | JLE      | JRLE   |          | addr  |       |       | 5   |       | pc = cs + addr | z \| n |
@@ -42,7 +42,7 @@
 | JLE      | JRLE   |          | imm4  |       |       | 5   |       | pc = cs + imm4 | z \| n |
 | JGE      | JRGE   |          | imm4  |       |       | 5   |       | pc = cs + imm4 | z \| !n |
 | JAEQ     | JAEQ   |          | addr  |       |       | 5   |       | pc = addr      | |
-| JA       | JA     |          | addr  |       |       | 5   |       | pc = addr      | z |
+| JA       | JA     | 0x0b     | addr  |       |       | 5   |       | pc = addr      | z |
 | JANE     | JANE   |          | addr  |       |       | 5   |       | pc = addr      | !z |
 | JALT     | JALT   |          | addr  |       |       | 5   |       | pc = addr      | !z & n |
 | JAGT     | JAGT   |          | addr  |       |       | 5   |       | pc = addr      | !z & !n |
