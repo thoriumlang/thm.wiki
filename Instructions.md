@@ -1,7 +1,7 @@
 # thm instructions
 
-| Mnemonic | Opcode | Bytecode | Op. 1 | Op. 2 | Op. 3 | Len | Flags |  Effect | Condition |
-|----------|--------|----------|-------|-------|-------|----:|-------| --------|-----------|
+| Mnemonic | Opcode | Bytecode | Op. 1 | Op. 2 | Op. 3 | Len | Flags | Effect | Condition |
+|----------|--------|----------|-------|-------|-------|----:|-------| -------|-----------|
 | NOP      | NOP    | 0x00     |       |       |       |     |       | pc = pc + 1 | |
 | HALT     | HALT   | 0x01     |       |       |       |     |       | stop | |
 | PANIC    | PANIC  | 0x02     |       |       |       |     |       | panic | |
@@ -20,22 +20,36 @@
 |          | LDRO   |          | r1    | r2    | r3    | 4   | nz    | r1 = *(r2 + r3) | |
 | STORE    | STI    |          | r1    | imm4  |       | 6   |       | *imm4 = r1 | |
 |          | STI    |          | r1    | addr  |       | 6   |       | *addr = r1 | |
-| JMP      | JR     |          | off   |       |       | 2   |       | pc = pc + off | |
-|          | JA     |          | addr  |       |       | 5   |       | pc = cs + addr | |
-| JE       | JRE    |          | off   |       |       | 2   |       | pc = pc + off | z |
-|          | JAE    |          | addr  |       |       | 5   |       | pc = cs + addr | z |
-| JNE      | JNR    |          | off   |       |       | 2   |       | pc = pc + off | !z |
-|          | JNA    |          | addr  |       |       | 5   |       | pc = cs + addr | !z |
-| JLT      | JLTR   |          | off   |       |       | 2   |       | pc = pc + off | n & !z |
-|          | JLTA   |          | addr  |       |       | 5   |       | pc = cs + addr | n & !z |
-| JLE      | JLER   |          | off   |       |       | 2   |       | pc = pc + off | n \| z |
-|          | JLEA   |          | addr  |       |       | 5   |       | pc = cs + addr | n \| z |
-| JGT      | JGTR   |          | off   |       |       | 2   |       | pc = pc + off | !n & !z |
-|          | JGTA   |          | addr  |       |       | 5   |       | pc = cs + addr | !n & !z |
-| JGE      | JGER   |          | off   |       |       | 2   |       | pc = pc + off | !n \| z |
-|          | JGEA   |          | addr  |       |       | 5   |       | pc = cs + addr | !n \| z |
-| JA       | JA     | 0x07     | addr  |       |       | 5   |       | pc = addr | |
-|          | JA     | 0x07     | imm   |       |       | 5   |       | pc = imm | |
+| JUMP     | JLEQ   |          | imm1  |       |       | 2   |       | pc = pc + imm1 | z |
+|   local  | JLNE   |          | imm1  |       |       | 2   |       | pc = pc + imm1 | !z |
+|          | JLLT   |          | imm1  |       |       | 2   |       | pc = pc + imm1 | !z & n |
+|          | JLGT   |          | imm1  |       |       | 2   |       | pc = pc + imm1 | !z & !n |
+|          | JLLE   |          | imm1  |       |       | 2   |       | pc = pc + imm1 | z \| n |
+|          | JLGE   |          | imm1  |       |       | 2   |       | pc = pc + imm1 | z \| !n |
+|   remote | JREQ   |          | addr  |       |       | 5   |       | pc = cs + addr | z |
+|          | JRNE   |          | addr  |       |       | 5   |       | pc = cs + addr | !z |
+|          | JRLT   |          | addr  |       |       | 5   |       | pc = cs + addr | !z & n |
+|          | JRGT   |          | addr  |       |       | 5   |       | pc = cs + addr | !z & !n |
+|          | JRLE   |          | addr  |       |       | 5   |       | pc = cs + addr | z \| n |
+|          | JRGE   |          | addr  |       |       | 5   |       | pc = cs + addr | z \| !n |
+|          | JREQ   |          | imm4  |       |       | 5   |       | pc = cs + imm4 | z |
+|          | JRNE   |          | imm4  |       |       | 5   |       | pc = cs + imm4 | !z |
+|          | JRLT   |          | imm4  |       |       | 5   |       | pc = cs + imm4 | !z & n |
+|          | JRGT   |          | imm4  |       |       | 5   |       | pc = cs + imm4 | !z & !n |
+|          | JRLE   |          | imm4  |       |       | 5   |       | pc = cs + imm4 | z \| n |
+|          | JRGE   |          | imm4  |       |       | 5   |       | pc = cs + imm4 | z \| !n |
+|   absol. | JAEQ   |          | addr  |       |       | 5   |       | pc = addr      | z |
+|          | JANE   |          | addr  |       |       | 5   |       | pc = addr      | !z |
+|          | JALT   |          | addr  |       |       | 5   |       | pc = addr      | !z & n |
+|          | JAGT   |          | addr  |       |       | 5   |       | pc = addr      | !z & !n |
+|          | JALE   |          | addr  |       |       | 5   |       | pc = addr      | z \| n |
+|          | JAGE   |          | addr  |       |       | 5   |       | pc = addr      | z \| !n |
+|          | JAEQ   |          | imm4  |       |       | 5   |       | pc = addr      | z |
+|          | JANE   |          | imm4  |       |       | 5   |       | pc = addr      | !z |
+|          | JALT   |          | imm4  |       |       | 5   |       | pc = addr      | !z & n |
+|          | JAGT   |          | imm4  |       |       | 5   |       | pc = addr      | !z & !n |
+|          | JALE   |          | imm4  |       |       | 5   |       | pc = addr      | z \| n |
+|          | JAGE   |          | imm4  |       |       | 5   |       | pc = addr      | z \| !n |
 | MOV      | MOV    | 0x04     | r1    | r2    |       | 3   | nz    | r1 = r2 | |
 |          | MOI    |          | r1    | imm4  |       | 6   | nz    | r1 = imm4 | |
 |          | MOI    |          | r1    | addr  |       | 6   | nz    | r1 = *addr | |
